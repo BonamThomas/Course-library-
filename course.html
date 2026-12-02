@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="title"></h1>
+  <h2>Files</h2>
+  <ul id="files"></ul>
+  <a href="index.html">← Back to courses</a>
+
+  <script src="data.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const course = courses.find(function (c) { return c.id === id; });
+
+    if (course) {
+      document.getElementById("title").textContent = course.name;
+      const ul = document.getElementById("files");
+      if (course.files.length === 0) {
+        ul.innerHTML = "<li>No files yet</li>";
+      }
+      course.files.forEach(function (f) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.textContent = f.title;
+  a.href = f.url;
+  li.appendChild(a);
+  ul.appendChild(li);
+});
+    } else {
+      document.getElementById("title").textContent = "Course not found";
+    }
+  </script>
+</body>
+</html>

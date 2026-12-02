@@ -1,0 +1,17 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+  padding: 16px;
+}
+h1 { color: #1a4fd6; }
+li { margin-bottom: 8px; }
+a { color: #1a4fd6; text-decoration: none; }
+input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
